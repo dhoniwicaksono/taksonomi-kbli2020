@@ -197,7 +197,7 @@ body.zone .nd.leaf .zc{display:inline-flex}
 
 <div class="stage">
   <div class="scroll" id="scroll"><div class="inner" id="inner"></div></div>
-  <aside class="panel" id="panel" aria-label="Rincian KBLI"><div class="ph"><span>Rincian</span><button id="px" aria-label="Tutup deskripsi">✕</button></div><div class="pb" id="pb"></div></aside>
+  <aside class="panel" id="panel" aria-label="Rincian KBLI"><div class="ph"><span id="ph">Rincian</span><button id="px" aria-label="Tutup deskripsi">✕</button></div><div class="pb" id="pb"></div></aside>
   <div class="loading" id="loading">Memuat taksonomi…</div>
 </div>
 
@@ -348,8 +348,8 @@ function showDetail(n){
   renderPanel(n);
 }
 $('detail').addEventListener('click',e=>{
-  const d=e.target.closest('[data-desc]'); if(d){ showDesc=true; applyPanel(); return; }
-  const tb=e.target.closest('[data-tb]'); if(tb){ showTB=true; applyPanel(); return; }
+  const d=e.target.closest('[data-desc]'); if(d){ showDesc=true; showTB=false; applyPanel(); return; }
+  const tb=e.target.closest('[data-tb]'); if(tb){ showTB=true; showDesc=false; applyPanel(); return; }
   const g=e.target.closest('[data-go]'); if(g){ goTo(byCode[g.dataset.go]); return; }
   const c=e.target.closest('[data-cp]'); if(c){
     const v=c.dataset.cp; const done=()=>{c.textContent='Tersalin';setTimeout(()=>c.textContent='Salin kode',1200);};
@@ -368,11 +368,12 @@ const loadTB=()=>TB?Promise.resolve(TB):(tbP||(tbP=loadJSON('kbli_tb.json').then
 function applyPanel(){
   const on=showDesc||showTB;
   stageEl.classList.toggle('pOn',on);
+  $('ph').textContent=showTB?'Ketentuan TB':showDesc?'Deskripsi':'Rincian';
   $('pt').setAttribute('aria-pressed',showDesc); $('pk').setAttribute('aria-pressed',showTB);
   if(on) renderPanel(sel||root);
 }
-$('pt').onclick=()=>{showDesc=!showDesc;applyPanel();};
-$('pk').onclick=()=>{showTB=!showTB;applyPanel();};
+$('pt').onclick=()=>{showDesc=!showDesc; if(showDesc)showTB=false; applyPanel();};
+$('pk').onclick=()=>{showTB=!showTB; if(showTB)showDesc=false; applyPanel();};
 $('px').onclick=()=>{showDesc=false;showTB=false;applyPanel();};
 function linkRefs(txt){
   return esc(txt).replace(/(\blihat\b)([^.;]*)/gi,(m,a,b)=>a+b.replace(/\b\d{2,5}\b/g,x=>byCode[x]?`<a data-go="${x}">${x}</a>`:x));
