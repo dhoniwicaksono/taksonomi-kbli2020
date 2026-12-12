@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Taksonomi KBLI 2020</title>
-<meta name="claude:search" content="Peta pohon interaktif Klasifikasi Baku Lapangan Usaha Indonesia (KBLI) 2020 dari kategori (huruf) hingga kelompok 5 digit: 21 kategori, 88 golongan pokok, 245 golongan, 567 subgolongan, 1.791 kegiatan. Dilengkapi pencarian kode/kata kunci yang langsung membuka cabang terkait, panel deskripsi resmi tiap kode (mencakup dan tidak mencakup, dengan rujukan silang yang bisa diklik), dan overlay warna kode zona RDTR untuk 1.788 kode.">
+<meta name="claude:search" content="Peta pohon interaktif Klasifikasi Baku Lapangan Usaha Indonesia (KBLI) 2020 dari kategori (huruf) hingga kelompok 5 digit: 21 kategori, 88 golongan pokok, 245 golongan, 567 subgolongan, 1.791 kegiatan. Dilengkapi pencarian kode/kata kunci yang langsung membuka cabang terkait, panel deskripsi resmi tiap kode (mencakup dan tidak mencakup, dengan rujukan silang yang bisa diklik), ketentuan T/B (terbatas/bersyarat) per kegiatan dari tabel ITBX RDTR Sleman Utara, dan overlay warna kode zona RDTR untuk 1.788 kode. Panel rincian tersembunyi secara bawaan.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -96,6 +96,27 @@ mark{background:color-mix(in srgb,var(--accent) 28%,transparent);color:inherit;b
 .pb .kids a:hover{border-color:var(--accent);text-decoration:none}
 .pb .zr{display:inline-flex;gap:6px;align-items:center;font:500 11.5px var(--font-m);padding:2px 9px;border:1px solid var(--line);border-radius:99px;margin-bottom:8px}
 .pb .mut{color:var(--muted)}
+ .pb h3{margin:18px 0 8px;padding-top:12px;border-top:1px solid var(--line);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.pb h3:first-of-type{margin-top:6px}
+.bar3{display:flex;height:8px;border-radius:99px;overflow:hidden;background:var(--line);margin:6px 0 6px}
+.bar3 i{display:block;height:100%}
+.lg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--muted);margin-bottom:10px}
+.lg b{color:var(--ink);font-family:var(--font-m);font-weight:500}
+.tbc{border:1px solid var(--line);border-radius:10px;padding:9px 11px;margin:0 0 8px;background:var(--bg)}
+.tbh{display:flex;gap:8px;align-items:center;margin-bottom:4px}
+.tbh .cb{font:600 11.5px var(--font-m);padding:1px 8px;border-radius:6px;background:var(--accent);color:var(--accent-ink)}
+.tbh .cb.t{background:#e0a800;color:#1c1500}
+.tbh .kw{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.tbh .cn{margin-left:auto;font-size:11.5px;color:var(--muted);font-family:var(--font-m)}
+.tbc p{margin:0 0 6px;font-size:13px;line-height:1.55}
+.chips{display:flex;flex-wrap:wrap;gap:4px}
+.chips span{font:500 11px var(--font-m);padding:1px 7px;border:1px solid var(--line);border-radius:99px;background:var(--surface)}
+.pb details{margin-top:8px}
+.pb summary{cursor:pointer;font-size:12.5px;color:var(--accent);font-weight:500}
+.pb table{width:100%;border-collapse:collapse;margin-top:6px;font-size:12.5px}
+.pb td{padding:5px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.pb td:first-child{font-family:var(--font-m);white-space:nowrap;color:var(--ink)}
+.pb td .mut{display:block;font-family:var(--font-d);font-size:11.5px}
 @media (max-width:900px){.panel{left:0;width:auto}.stage.pOn .scroll{right:0}}
 .stage{position:relative;flex:1;min-height:300px;margin:0 20px;border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow:hidden;box-shadow:var(--shadow)}
 .stage::before{content:"";position:absolute;inset:0;background-image:radial-gradient(var(--line) 1px,transparent 1px);background-size:22px 22px;opacity:.55;pointer-events:none}
@@ -166,7 +187,8 @@ body.zone .nd.leaf .zc{display:inline-flex}
     <button data-l="1">Kategori</button><button data-l="2">2 digit</button><button data-l="3">3 digit</button><button data-l="4">4 digit</button><button data-l="5">5 digit</button>
   </div>
   <button class="tgl" id="zt" aria-pressed="false"><span class="sw"></span>Warna zona</button>
-  <button class="tgl" id="pt" aria-pressed="true"><span class="sw"></span>Deskripsi</button>
+  <button class="tgl" id="pt" aria-pressed="false"><span class="sw"></span>Deskripsi</button>
+  <button class="tgl" id="pk" aria-pressed="false"><span class="sw"></span>Ketentuan TB</button>
   <button class="tgl" id="th" aria-label="Ganti tema">Tema</button>
 </div>
 <div class="legend" id="legend"></div>
@@ -175,11 +197,11 @@ body.zone .nd.leaf .zc{display:inline-flex}
 
 <div class="stage">
   <div class="scroll" id="scroll"><div class="inner" id="inner"></div></div>
-  <aside class="panel" id="panel" aria-label="Deskripsi KBLI"><div class="ph"><span>Deskripsi</span><button id="px" aria-label="Tutup deskripsi">✕</button></div><div class="pb" id="pb"></div></aside>
+  <aside class="panel" id="panel" aria-label="Rincian KBLI"><div class="ph"><span>Rincian</span><button id="px" aria-label="Tutup deskripsi">✕</button></div><div class="pb" id="pb"></div></aside>
   <div class="loading" id="loading">Memuat taksonomi…</div>
 </div>
 
-<div class="detail" id="detail"><span class="hint">Klik simpul untuk membuka cabangnya dan melihat jalur lengkap di sini. Seret latar untuk menggeser peta.</span></div>
+<div class="detail" id="detail"><span class="hint">Klik simpul untuk membuka cabangnya dan melihat jalur lengkap di sini. Seret latar untuk menggeser peta. Aktifkan Deskripsi atau Ketentuan TB di toolbar untuk membuka panel rincian.</span></div>
 
 <script>
 (function(){
@@ -321,12 +343,13 @@ function showDetail(n){
   const crumbs=chain.slice(0,-1).map(p=>`<b data-go="${p.c}">${p.c}</b>${esc(p._t)}`).join(' <span class="crumb">›</span> ');
   const me=chain[chain.length-1];
   const zone=(me&&!me.k&&zoneOn)?` <span class="rz"><i class="dot" style="background:${zcol(me.z)}"></i>${me.z||'tanpa zona'}</span>`:'';
-  $('detail').innerHTML=me?`<div class="path"><span class="crumb">${crumbs}</span><span class="full"><span style="font-family:var(--font-m);color:var(--accent)">${me.c}</span> ${esc(me._t)}${zone}</span></div><button class="cp" data-desc="1">Deskripsi</button><button class="cp" data-cp="${me.c}">Salin kode</button>`
+  $('detail').innerHTML=me?`<div class="path"><span class="crumb">${crumbs}</span><span class="full"><span style="font-family:var(--font-m);color:var(--accent)">${me.c}</span> ${esc(me._t)}${zone}</span></div><button class="cp" data-desc="1">Deskripsi</button><button class="cp" data-tb="1">Ketentuan TB</button><button class="cp" data-cp="${me.c}">Salin kode</button>`
     :'<span class="hint">KBLI 2020 · pilih simpul untuk melihat jalur.</span>';
   renderPanel(n);
 }
 $('detail').addEventListener('click',e=>{
-  const d=e.target.closest('[data-desc]'); if(d){ panelOn=true; applyPanel(); return; }
+  const d=e.target.closest('[data-desc]'); if(d){ showDesc=true; applyPanel(); return; }
+  const tb=e.target.closest('[data-tb]'); if(tb){ showTB=true; applyPanel(); return; }
   const g=e.target.closest('[data-go]'); if(g){ goTo(byCode[g.dataset.go]); return; }
   const c=e.target.closest('[data-cp]'); if(c){
     const v=c.dataset.cp; const done=()=>{c.textContent='Tersalin';setTimeout(()=>c.textContent='Salin kode',1200);};
@@ -336,29 +359,81 @@ $('detail').addEventListener('click',e=>{
 });
 
 
-/* deskripsi */
-let panelOn=innerWidth>=900, DESC=null, descP=null;
+/* panel rincian: deskripsi + ketentuan TB */
+let showDesc=false, showTB=false, DESC=null, descP=null, TB=null, tbP=null;
 const stageEl=document.querySelector('.stage');
-function loadDesc(){
-  if(DESC) return Promise.resolve(DESC);
-  if(!descP) descP=fetch('kbli_desc.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json();}).then(j=>(DESC=j));
-  return descP;
-}
+const loadJSON=(u)=>fetch(u).then(r=>{if(!r.ok)throw new Error(r.status);return r.json();});
+const loadDesc=()=>DESC?Promise.resolve(DESC):(descP||(descP=loadJSON('kbli_desc.json').then(j=>(DESC=j))));
+const loadTB=()=>TB?Promise.resolve(TB):(tbP||(tbP=loadJSON('kbli_tb.json').then(j=>(TB=j))));
 function applyPanel(){
-  stageEl.classList.toggle('pOn',panelOn); $('pt').setAttribute('aria-pressed',panelOn);
-  if(panelOn) renderPanel(sel||root);
+  const on=showDesc||showTB;
+  stageEl.classList.toggle('pOn',on);
+  $('pt').setAttribute('aria-pressed',showDesc); $('pk').setAttribute('aria-pressed',showTB);
+  if(on) renderPanel(sel||root);
 }
-$('pt').onclick=()=>{panelOn=!panelOn;applyPanel();};
-$('px').onclick=()=>{panelOn=false;applyPanel();};
+$('pt').onclick=()=>{showDesc=!showDesc;applyPanel();};
+$('pk').onclick=()=>{showTB=!showTB;applyPanel();};
+$('px').onclick=()=>{showDesc=false;showTB=false;applyPanel();};
 function linkRefs(txt){
-  let h=esc(txt);
-  return h.replace(/(\blihat\b)([^.;]*)/gi,(m,a,b)=>a+b.replace(/\b\d{2,5}\b/g,x=>byCode[x]?`<a data-go="${x}">${x}</a>`:x));
+  return esc(txt).replace(/(\blihat\b)([^.;]*)/gi,(m,a,b)=>a+b.replace(/\b\d{2,5}\b/g,x=>byCode[x]?`<a data-go="${x}">${x}</a>`:x));
+}
+function leavesOf(n){ if(!n.k) return [n]; if(n._lv) return n._lv; let r=[]; n.k.forEach(k=>{r=r.concat(leavesOf(k));}); n._lv=r; return r; }
+const ckey=c=>[c[0]==='T'?0:1,+c.slice(1)];
+const csort=(a,b)=>{const x=ckey(a),y=ckey(b);return x[0]-y[0]||x[1]-y[1];};
+function descHTML(n){
+  const bl=DESC[n.c]||[]; let body='',inl=false;
+  bl.forEach(b=>{
+    const t=b[0], x=b.slice(2);
+    if(t==='l'){ if(!inl){body+='<ul>';inl=true;} body+='<li>'+linkRefs(x)+'</li>'; return; }
+    if(inl){body+='</ul>';inl=false;}
+    if(t==='h') body+=`<h4 class="${/tidak/i.test(x)?'ex':''}">${esc(x)}</h4>`;
+    else body+='<p>'+linkRefs(x)+'</p>';
+  });
+  if(inl) body+='</ul>';
+  return body||'<p class="mut">Tidak ada deskripsi untuk kode ini.</p>';
+}
+function statusOf(v){ return v==='I'?'I':(v==='?'?'?':'TB'); }
+function tbHTML(n){
+  const lv=leavesOf(n), N=lv.length;
+  const Z=TB.z; let cI=0,cT=0,cX=0,cU=0, per={}, withRec=0;
+  lv.forEach(l=>{
+    const rec=TB.d[l.c]; if(!rec){return;} withRec++;
+    let nz=0; const seen=new Set();
+    for(const i in rec){ const st=statusOf(rec[i]); nz++; if(st==='I')cI++; else if(st==='TB')cT++; else cU++;
+      if(st==='TB'){ (rec[i].match(/[TB]\d+/g)||[]).forEach(c=>{ (per[c]||(per[c]={leaves:new Set(),zones:{}})); per[c].leaves.add(l.c); per[c].zones[i]=(per[c].zones[i]||0)+1; }); } }
+    cX+=Z.length-nz;
+  });
+  if(!withRec) return '<p class="mut">Kode ini tidak ada pada tabel ITBX RDTR Sleman Utara.</p>';
+  const tot=cI+cT+cX+cU, pc=v=>(v/tot*100);
+  const bar=`<div class="bar3"><i style="width:${pc(cI)}%;background:var(--accent)"></i><i style="width:${pc(cT)}%;background:#e0a800"></i></div>`;
+  const lg=n.k
+    ?`<div class="lg"><span>${N.toLocaleString('id-ID')} kegiatan × ${Z.length} sub-zona</span><span>I <b>${(pc(cI)).toFixed(1)}%</b></span><span>T/B <b>${pc(cT).toFixed(1)}%</b></span><span>X <b>${pc(cX).toFixed(1)}%</b></span></div>`
+    :`<div class="lg"><span>I <b>${cI}</b> sub-zona</span><span>T/B <b>${cT}</b></span><span>X <b>${cX}</b></span>${cU?`<span>tanpa data <b>${cU}</b></span>`:''}</div>`;
+  const codes=Object.keys(per).sort(csort);
+  let cards='';
+  codes.forEach(c=>{
+    const df=TB.k[c]||{kw:'',t:'(ketentuan tidak ditemukan pada tabel)'}, p=per[c];
+    const zs=Object.keys(p.zones).sort((a,b)=>a-b);
+    const where=n.k?`<span class="cn">${p.leaves.size} dari ${N} kegiatan</span>`:'';
+    cards+=`<div class="tbc"><div class="tbh"><span class="cb ${c[0]==='T'?'t':''}">${c}</span>${df.kw?`<span class="kw">${esc(df.kw)}</span>`:''}${where}</div><p>${esc(df.t).replace(/\n/g,'<br>')}</p>`
+      +`<div class="chips">${zs.map(i=>`<span title="${esc(Z[i][1])}">${esc(Z[i][0])}${n.k?' · '+p.zones[i]:''}</span>`).join('')}</div></div>`;
+  });
+  if(!codes.length) cards='<p class="mut">Tidak ada ketentuan T/B pada kegiatan ini: statusnya hanya I (diizinkan) atau X (dilarang).</p>';
+  let detail='';
+  if(!n.k){
+    const rec=TB.d[n.c]||{}, rows=Object.keys(rec).sort((a,b)=>a-b).map(i=>{
+      const v=rec[i], st=statusOf(v);
+      return `<tr><td>${esc(Z[i][0])}<span class="mut">${esc(Z[i][1])}</span></td><td>${st==='I'?'<b>I</b> diizinkan':st==='?'?'tanpa data':esc(v)}</td></tr>`; }).join('');
+    detail=`<details><summary>Per sub-zona yang tidak dilarang (${Object.keys(rec).length})</summary><table>${rows||'<tr><td colspan="2" class="mut">Dilarang (X) di semua sub-zona.</td></tr>'}</table></details>`;
+  }
+  const lead=n.k?'<p class="mut">Ringkasan seluruh kegiatan 5 digit di bawah simpul ini. Angka di kartu menunjukkan jumlah kegiatan yang memuat ketentuan tersebut; angka pada chip sub-zona adalah jumlah kegiatan di sub-zona itu.</p>':'';
+  return lead+bar+lg+cards+detail;
 }
 function renderPanel(n){
-  if(!panelOn) return;
+  if(!(showDesc||showTB)) return;
   const pb=$('pb');
   if(!n||n===root){
-    pb.innerHTML='<p class="mut">Klik atau cari sebuah kode untuk membaca deskripsinya: ruang lingkup (mencakup), pengecualian (tidak mencakup), dan rujukan ke kode lain yang bisa diklik.</p>';
+    pb.innerHTML='<p class="mut">Klik atau cari sebuah kode untuk membaca rinciannya. <b>Deskripsi</b> memuat ruang lingkup resmi KBLI (mencakup, tidak mencakup, rujukan kode). <b>Ketentuan TB</b> memuat ketentuan terbatas/bersyarat dari tabel ITBX RDTR Sleman Utara.</p>';
     return;
   }
   const chain=[]; for(let p=n._par;p&&p!==root;p=p._par)chain.unshift(p);
@@ -366,26 +441,16 @@ function renderPanel(n){
   const z=(!n.k&&zoneOn)?`<div class="zr"><i class="dot" style="background:${zcol(n.z)}"></i>Zona: ${n.z||'tanpa zona'}</div>`:'';
   const kids=n.k?`<h4>Terdiri dari ${n.k.length} ${LVNAME[n._depth+1].toLowerCase()}</h4><div class="kids">${n.k.map(k=>`<a data-go="${k.c}"><b>${k.c}</b><span>${esc(k._t)}</span></a>`).join('')}</div>`:'';
   const head=`<div class="lv">${LVNAME[n._depth]}</div><h2><span class="c">${n.c}</span>${esc(n._t)}</h2>${crumbs?`<div class="crumbs">${crumbs}</div>`:''}${z}`;
-  pb.innerHTML=head+'<p class="mut">Memuat deskripsi…</p>';
-  loadDesc().then(()=>{
-    if(sel!==n||!panelOn) return;
-    const bl=DESC[n.c]||[]; let body='',inl=false;
-    bl.forEach(b=>{
-      const t=b[0], x=b.slice(2);
-      if(t==='l'){ if(!inl){body+='<ul>';inl=true;} body+='<li>'+linkRefs(x)+'</li>'; return; }
-      if(inl){body+='</ul>';inl=false;}
-      if(t==='h') body+=`<h4 class="${/tidak/i.test(x)?'ex':''}">${esc(x)}</h4>`;
-      else body+='<p>'+linkRefs(x)+'</p>';
-    });
-    if(inl) body+='</ul>';
-    pb.innerHTML=head+(body||'<p class="mut">Tidak ada deskripsi untuk kode ini.</p>')+kids;
-    pb.scrollTop=0;
-  }).catch(e=>{ if(sel===n) pb.innerHTML=head+'<p class="mut">Gagal memuat deskripsi ('+esc(String(e.message||e))+').</p>'+kids; });
+  const both=showDesc&&showTB;
+  pb.innerHTML=head+(showDesc?'<div id="sd"><p class="mut">Memuat deskripsi…</p></div>':'')+(showTB?'<div id="st"><p class="mut">Memuat ketentuan TB…</p></div>':'');
+  const fill=(id,title,p,fn)=>p.then(()=>{ if(sel!==n) return; const el=$(id); if(el) el.innerHTML=(both?`<h3>${title}</h3>`:'')+fn(); })
+    .catch(e=>{ const el=$(id); if(el&&sel===n) el.innerHTML='<p class="mut">Gagal memuat data ('+esc(String(e.message||e))+').</p>'; });
+  const jobs=[];
+  if(showDesc) jobs.push(fill('sd','Deskripsi',loadDesc(),()=>descHTML(n)));
+  if(showTB) jobs.push(fill('st','Ketentuan TB',loadTB(),()=>tbHTML(n)));
+  Promise.all(jobs).then(()=>{ if(sel===n){ pb.insertAdjacentHTML('beforeend',kids); pb.scrollTop=0; } });
 }
-pb_click();
-function pb_click(){
-  $('pb').addEventListener('click',e=>{ const g=e.target.closest('[data-go]'); if(g){ e.preventDefault(); goTo(byCode[g.dataset.go]); } });
-}
+$('pb').addEventListener('click',e=>{ const g=e.target.closest('[data-go]'); if(g){ e.preventDefault(); goTo(byCode[g.dataset.go]); } });
 
 /* open to node */
 function goTo(n){
